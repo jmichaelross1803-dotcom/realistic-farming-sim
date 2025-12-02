@@ -29,7 +29,7 @@ Nice to Have:
 
 [Instructions for how to use your project. Include examples if helpful:]
 
-1. Run `python main.py`
+1. Run `python farming_sim/main.py`
 2. [Describe what happens next]
 3. [Add any other usage instructions]
 
