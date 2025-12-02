@@ -21,20 +21,24 @@ Nice to Have:
 
 [Instructions for how to install your project. For now, this might be simple like:]
 
-1. Clone this repository
-2. Ensure Python 3.x is installed
-3. [Add any other setup steps]
+1. Clone this repository:
+   ```bash
+   git clone https://github.com/fu-cs-121/final-project-jmichaelross1803-dotcom.git
+   cd final-project-jmichaelross1803-dotcom
+   ```
+2. Ensure Python 3.11 (or later) is installed
+3. Create and activate a virtual environment
+    python -m venv .venv
+    source .venv/bin/activate
 
 ## Usage
 
-[Instructions for how to use your project. Include examples if helpful:]
-
 1. Run `python farming_sim/main.py`
-2. [Describe what happens next]
-3. [Add any other usage instructions]
+2. The game begins, hit enter to start!
+
 
 ## Credits
 
 - Michael Ross
-- [Any AI tools you used (e.g., ChatGPT, Claude, Cursor, GitHub Copilot, etc.)]
+- Deepseek used for small coding fixes
 - My agroecology project group (for help with research for specific events): Michael Adolf, Perry Eichmann, Michael Thomas, Fran Moya
