@@ -118,13 +118,15 @@ def display_event(event):
     print(f"{event['name']}: ")
     print("")
     print(f"--{event["description"]}")
-    for i, choice in enumerate(event['choices']):
-        print(f"Choice {i+1}: {choice['text']}")
+    for i, choice in enumerate(event['choices'], start=1):
+        print(f"Choice {i}: {choice['text']}")
 
 def main():
     # Your program will start here
     initial_money = 5000
     stats_start_value = 100
+    crop = None
+    harvest_income = 0
     while True:
         print("Welcome")
         print("Press enter to begin. ")
@@ -155,13 +157,21 @@ def main():
             print_stats(player)
             event = event_selection(season=seasons[time['season']], time=time, spring_events=spring_events, summer_events=summer_events, winter_events=winter_events, fall_events=fall_events)
             display_event(event)
-            choice = input("choose a choice")
-            if choice == "spend":
-                player['Money'] = 0
-                print('spent all your money')
+            player_choice = input("Select a choice")
+            if player_choice in range(len(event['choices'])):
+                if seasons[time['season']] == "Summer" or seasons[time['season']] == "Spring" or seasons[time['season']] == "Fall" and time['month'] == 1:
+                    harvest_income = event['choices'][player_choice-1]['harvest_income']
+                    crop = event['choices'][player_choice-1]['text']
+                else:
+                    #have impact on player stats
+                    pass
             print("result of choice")
             lose = check_loss(player)
             time = pass_time(time)
+            if time['month'] == 3:
+                player['Money'] += harvest_income
+                harvest_income = 0
+                crop = None
         print('you lost!')
         print("Play again? ")
         play_again = input("")
