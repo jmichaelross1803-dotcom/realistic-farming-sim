@@ -34,7 +34,27 @@ def check_loss(player):
     
 def event_selection(season, time, spring_events, summer_events, fall_events, winter_events):
     if time['month'] == 1:
-        event = {"name": "choose crops"}
+        if season == "Spring":
+            event = {"name": "Choose which Spring crops to plant! ",
+                    "description": "Its spring!!",
+                    "choices": [
+                        {"text": "corn", "harvest_income": 2000}
+                    ]
+                    }
+        elif season == "Summer":
+            event = {"name": "Choose which Summer crops to plant! ",
+                    "description": "sidufn",
+                    "choices": [
+                        {"text": "corn", "harvest_income": 2000}
+                    ]}
+        elif season == "Fall":
+            event = {"name": "Choose which Fall crops to plant! ",
+                    "description": "siduf",
+                    "choices": [
+                        {"text": "corn", "harvest_income": 2000}
+                    ]}    
+        elif season == "Winter":
+            event = random.choice(winter_events)                   
     else:
         if season == "Spring":
             event = random.choice(spring_events)
@@ -94,6 +114,13 @@ def init_events():
             }
             ]
 
+def display_event(event):
+    print(f"{event['name']}: ")
+    print("")
+    print(f"--{event["description"]}")
+    for i, choice in enumerate(event['choices']):
+        print(f"Choice {i+1}: {choice['text']}")
+
 def main():
     # Your program will start here
     initial_money = 5000
@@ -127,8 +154,7 @@ def main():
             print(f"{seasons[time['season']]}, year {time['year']}, month {time['month']}")
             print_stats(player)
             event = event_selection(season=seasons[time['season']], time=time, spring_events=spring_events, summer_events=summer_events, winter_events=winter_events, fall_events=fall_events)
-            print(event["name"])
-            #event_display            
+            display_event(event)
             choice = input("choose a choice")
             if choice == "spend":
                 player['Money'] = 0
@@ -144,6 +170,7 @@ def main():
         elif play_again == "n":
             quit()
         #TODO create random events
+        #TODO create random event display
 
 if __name__ == "__main__":
     main()
