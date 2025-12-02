@@ -12,13 +12,14 @@ Make a realistic text-based farming simulator
 
 ### Technical Requirements
 
-- [What Python concepts will you use?]
-- [What libraries or tools do you need?]
-- [What file formats will you work with?]
-- While loops for the gameplay loop
-- Creation and use of a list of dictionaries for random events
-- Pygame
-- Creating accessible and on-theme UI
+- Python concepts:
+  - Functions for events and game logic
+  - Loops for the main game progression
+  - Lists/dictionaries to store events and stats
+  - (Optional) `random` module for random event selection
+- Libraries/Tools
+  - Pygame
+
 
 ### Success Criteria
 
