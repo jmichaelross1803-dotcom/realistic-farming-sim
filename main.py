@@ -31,6 +31,68 @@ def check_loss(player):
         return True
     else:
         return False
+    
+def event_selection(season, time, spring_events, summer_events, fall_events, winter_events):
+    if time['month'] == 1:
+        event = {"name": "choose crops"}
+    else:
+        if season == "Spring":
+            event = random.choice(spring_events)
+        elif season == "Summer":
+            event = random.choice(summer_events)
+        elif season == "Fall":
+            event = random.choice(fall_events)
+        elif season == "Winter":
+            event = random.choice(winter_events)
+    return event
+
+def init_events():
+    return [
+        {
+                "season": "Spring",
+                "name": "Spring event",
+                "description": "You've been working too hard and your health is suffering.",
+                "choices": [
+                    {"text": "Take a break", "effect": {"personal": 15, "Money": -5}},
+                    {"text": "Push through it", "effect": {"personal": -15, "Money": 5}},
+                    {"text": "Hire temporary help", "effect": {"personal": 5, "Money": -10}}
+                ],
+                "facts": "farmers work very hard"
+            },
+            {
+                "season": "Fall",
+                "name": "Fall event",
+                "description": "You've been working too hard and your health is suffering.",
+                "choices": [
+                    {"text": "Take a break", "effect": {"personal": 15, "Money": -5}},
+                    {"text": "Push through it", "effect": {"personal": -15, "Money": 5}},
+                    {"text": "Hire temporary help", "effect": {"personal": 5, "Money": -10}}
+                ],
+                "facts": "farmers work very hard"
+            },
+            {
+                "season": "Winter",
+                "name": "Winter event",
+                "description": "You've been working too hard and your health is suffering.",
+                "choices": [
+                    {"text": "Take a break", "effect": {"personal": 15, "Money": -5}},
+                    {"text": "Push through it", "effect": {"personal": -15, "Money": 5}},
+                    {"text": "Hire temporary help", "effect": {"personal": 5, "Money": -10}}
+                ],
+                "facts": "farmers work very hard"
+            },
+            {
+                "season": "Summer",
+                "name": "Summer event",
+                "description": "You've been working too hard and your health is suffering.",
+                "choices": [
+                    {"text": "Take a break", "effect": {"personal": 15, "Money": -5}},
+                    {"text": "Push through it", "effect": {"personal": -15, "Money": 5}},
+                    {"text": "Hire temporary help", "effect": {"personal": 5, "Money": -10}}
+                ],
+                "facts": "farmers work very hard"
+            }
+            ]
 
 def main():
     # Your program will start here
@@ -45,13 +107,28 @@ def main():
         time = {"year": 1,
                "month": 1,
                "season": 0}
-       
+        events = init_events()
+        spring_events = []
+        summer_events = []
+        fall_events = []
+        winter_events = []
+        for event in events:
+            if event["season"] == "Spring" or event["season"] == "all":
+                spring_events.append(event)
+            if event["season"] == "Summer" or event["season"] == "all":
+                summer_events.append(event)
+            if event["season"] == "Fall" or event["season"] == "all":
+                fall_events.append(event)
+            if event["season"] == "Winter" or event["season"] == "all":
+                winter_events.append(event)
         lose = False
         while lose == False:
             utils.clear_screen()
             print(f"{seasons[time['season']]}, year {time['year']}, month {time['month']}")
             print_stats(player)
-            print('event')
+            event = event_selection(season=seasons[time['season']], time=time, spring_events=spring_events, summer_events=summer_events, winter_events=winter_events, fall_events=fall_events)
+            print(event["name"])
+            #event_display            
             choice = input("choose a choice")
             if choice == "spend":
                 player['Money'] = 0
@@ -66,13 +143,7 @@ def main():
             pass
         elif play_again == "n":
             quit()
-
-        #TODO initiate game w/ intro screen
-        #TODO create character initial stats
         #TODO create random events
-        #TODO begin game loop: random event, choice, pass time, random event, choice, pass time, etc.
-        #TODO lose if any stat reaches zero
-        pass
 
 if __name__ == "__main__":
     main()
