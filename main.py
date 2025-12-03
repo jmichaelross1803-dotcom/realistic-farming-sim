@@ -32,7 +32,7 @@ def pass_time(time):
 
 #Function Checks if The Player Has lost
 def check_loss(player):
-    if player['Money'] == 0 or player['Personal'] == 0 or player['Environmental'] == 0 or player['Social'] == 0:
+    if player['Money'] <= 0 or player['Personal'] <= 0 or player['Environmental'] <= 0 or player['Social'] <= 0:
         return True
     else:
         return False
@@ -152,16 +152,9 @@ def select_choice(seasons, time, player, event, player_choice):
 
 
 def main():
-    # Setting initial stats, values, and event lists
-    # Stats
-    initial_money = 5000
-    stats_start_value = 100
-    player = init_player(initial_money, stats_start_value)
-    # Date/Time
+    # Setting initial values and event lists
+    # Seasons
     seasons = ["Summer", "Fall", "Winter", "Spring"]
-    time = {"year": 1,
-            "month": 1,
-            "season": 0}
     # Events
     events = init_events()
     spring_events = []
@@ -179,6 +172,12 @@ def main():
             winter_events.append(event)
     #Beginning Game Start Menu
     while True:
+        initial_money = 5000
+        stats_start_value = 100
+        player = init_player(initial_money, stats_start_value)
+        time = {"year": 1,
+            "month": 1,
+            "season": 0}
         print("Welcome")
         print("Press enter to begin. ")
         input("")
@@ -193,23 +192,6 @@ def main():
             #Choice -- isnt working right now
             player_choice = input("Select a choice")
             player = select_choice(seasons, time, player, event, player_choice)
-            #player_choice = int(player_choice)
-            # if 1 <= player_choice <= len(event['choices']):
-            #     if seasons[time['season']] == "Summer" or seasons[time['season']] == "Spring" or seasons[time['season']] == "Fall":
-            #         if time['month'] == 1:
-            #             player['harvest_income'] = event['choices'][player_choice-1]['harvest_income']
-            #             player['crop'] = event['choices'][player_choice-1]['text']
-            #             print(f"You planted {player['crop']}!")
-            #         else:
-            #             player['Social'] += event['choices'][player_choice-1]['effect']['Social']
-            #             player['Personal'] += event['choices'][player_choice-1]['effect']['Personal']
-            #             player['Environmental'] += event['choices'][player_choice-1]['effect']['Environmental']
-            #             player['Money'] += event['choices'][player_choice-1]['effect']['Money']
-            #     else:
-            #         player['Social'] += event['choices'][player_choice-1]['effect']['Social']
-            #         player['Personal'] += event['choices'][player_choice-1]['effect']['Personal']
-            #         player['Environmental'] += event['choices'][player_choice-1]['effect']['Environmental']
-            #         player['Money'] += event['choices'][player_choice-1]['effect']['Money']
             lose = check_loss(player)
             time = pass_time(time)
             if time['month'] == 1:
