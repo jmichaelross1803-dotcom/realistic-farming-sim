@@ -130,8 +130,8 @@ def display_event(event):
     for i, choice in enumerate(event['choices'], start=1):
         print(f"Choice {i}: {choice['text']}")
 
-def select_choice():
-    
+#def select_choice():
+
 
 def main():
     # Setting initial stats, values, and event lists
@@ -173,21 +173,19 @@ def main():
             event = event_selection(season=seasons[time['season']], time=time, spring_events=spring_events, summer_events=summer_events, winter_events=winter_events, fall_events=fall_events)
             display_event(event)
             #Choice -- isnt working right now
-            print(event['choices']) #debug
-            print(range(len(event['choices']))) #debug
             player_choice = input("Select a choice")
             player_choice = int(player_choice)
-            if int(player_choice) in range(len(event['choices'])):
-                if seasons[time['season']] == "Summer" or seasons[time['season']] == "Spring" or seasons[time['season']] == "Fall" and time['month'] == 1:
-                    player['harvest_income'] = event['choices'][player_choice-1]['harvest_income']
-                    print(event['choices'][player_choice-1]['harvest_income']) #debug                    
-                    print(player['harvest_income']) #debug
-                    player['crop'] = event['choices'][player_choice-1]['text']
+            if 1 <= player_choice <= len(event['choices']):
+                if seasons[time['season']] == "Summer" or seasons[time['season']] == "Spring" or seasons[time['season']] == "Fall":
+                    if time['month'] == 1:
+                        player['harvest_income'] = event['choices'][player_choice-1]['harvest_income']
+                        player['crop'] = event['choices'][player_choice-1]['text']
+                    else:
+                        print("random event impacts stats") #TODO make random event impact stats here
                 else:
-                    #have impact on player stats
-                    print("If season == season and month == 1 doesn't work")
+                    #TODO make random event impact stats here
+                    print("random event impacts stats")
                     pass
-            print("Player choice not in range ")
             lose = check_loss(player)
             time = pass_time(time)
             if time['month'] == 1:
@@ -201,8 +199,6 @@ def main():
             pass
         elif play_again == "n":
             quit()
-        #TODO create random events
-        #TODO create random event display
 
 if __name__ == "__main__":
     main()
