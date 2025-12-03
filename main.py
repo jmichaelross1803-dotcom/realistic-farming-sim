@@ -49,9 +49,10 @@ def event_selection(season, time, spring_events, summer_events, fall_events, win
                     }
         elif season == "Summer":
             event = {"name": "Choose which Summer crops to plant! ",
-                    "description": "sidufn",
+                    "description": "Summer time is now... ",
                     "choices": [
-                        {"text": "corn", "harvest_income": 2000}
+                        {"text": "Monocrop Tomatoes", "harvest_income": 2000},
+                        {"text": "Three Sisters (corn, squash, beans)", "harvest_income": 1250}
                     ]}
         elif season == "Fall":
             event = {"name": "Choose which Fall crops to plant! ",
@@ -129,6 +130,9 @@ def display_event(event):
     for i, choice in enumerate(event['choices'], start=1):
         print(f"Choice {i}: {choice['text']}")
 
+def select_choice():
+    
+
 def main():
     # Setting initial stats, values, and event lists
     # Stats
@@ -168,17 +172,22 @@ def main():
             print_stats(player)
             event = event_selection(season=seasons[time['season']], time=time, spring_events=spring_events, summer_events=summer_events, winter_events=winter_events, fall_events=fall_events)
             display_event(event)
+            #Choice -- isnt working right now
+            print(event['choices']) #debug
+            print(range(len(event['choices']))) #debug
             player_choice = input("Select a choice")
-            if player_choice in range(len(event['choices'])):
+            player_choice = int(player_choice)
+            if int(player_choice) in range(len(event['choices'])):
                 if seasons[time['season']] == "Summer" or seasons[time['season']] == "Spring" or seasons[time['season']] == "Fall" and time['month'] == 1:
                     player['harvest_income'] = event['choices'][player_choice-1]['harvest_income']
-                    print(event['choices'][player_choice-1]['harvest_income'])
-                    print(player['harvest_income'])
+                    print(event['choices'][player_choice-1]['harvest_income']) #debug                    
+                    print(player['harvest_income']) #debug
                     player['crop'] = event['choices'][player_choice-1]['text']
                 else:
                     #have impact on player stats
+                    print("If season == season and month == 1 doesn't work")
                     pass
-            print("result of choice")
+            print("Player choice not in range ")
             lose = check_loss(player)
             time = pass_time(time)
             if time['month'] == 1:
