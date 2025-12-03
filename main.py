@@ -1,21 +1,25 @@
 import random
 import farming_sim.utils as utils
 
-
+#Function Creates Player Stats
 def init_player(initial_money, stats_start_value):
     player = {}
     player['Money'] = initial_money
     player['Personal'] = stats_start_value
     player['Environmental'] = stats_start_value
     player['Social'] = stats_start_value
+    player['Crop'] = "None"
+    player['harvest_income'] = 0
     return player
 
+#Function Displays Player Stats
 def print_stats(player):
     print("\nCurrent Stats: ")
     for name, value in player.items():
         print(f"   {name}: {value}")
     print()
 
+#Function Passes Time
 def pass_time(time):
     time['month'] +=1
     if time['month'] > 3:
@@ -26,12 +30,14 @@ def pass_time(time):
         time['season'] = 0
     return time
 
+#Function Checks if The Player Has lost
 def check_loss(player):
-    if any(value <= 0 for value in player.values()):
+    if player['Money'] == 0 or player['Personal'] == 0 or player['Environmental'] == 0 or player['Social'] == 0:
         return True
     else:
         return False
-    
+
+#Function selects events from event lists when given the season and time
 def event_selection(season, time, spring_events, summer_events, fall_events, winter_events):
     if time['month'] == 1:
         if season == "Spring":
@@ -66,6 +72,7 @@ def event_selection(season, time, spring_events, summer_events, fall_events, win
             event = random.choice(winter_events)
     return event
 
+#Function Makes a list of events (Placeholder events for now)
 def init_events():
     return [
         {
@@ -114,6 +121,7 @@ def init_events():
             }
             ]
 
+#Displays relevant event information
 def display_event(event):
     print(f"{event['name']}: ")
     print("")
@@ -122,37 +130,40 @@ def display_event(event):
         print(f"Choice {i}: {choice['text']}")
 
 def main():
-    # Your program will start here
+    # Setting initial stats, values, and event lists
+    # Stats
     initial_money = 5000
     stats_start_value = 100
-    crop = None
-    harvest_income = 0
+    player = init_player(initial_money, stats_start_value)
+    # Date/Time
+    seasons = ["Summer", "Fall", "Winter", "Spring"]
+    time = {"year": 1,
+            "month": 1,
+            "season": 0}
+    # Events
+    events = init_events()
+    spring_events = []
+    summer_events = []
+    fall_events = []
+    winter_events = []
+    for event in events:
+        if event["season"] == "Spring" or event["season"] == "all":
+            spring_events.append(event)
+        if event["season"] == "Summer" or event["season"] == "all":
+            summer_events.append(event)
+        if event["season"] == "Fall" or event["season"] == "all":
+            fall_events.append(event)
+        if event["season"] == "Winter" or event["season"] == "all":
+            winter_events.append(event)
+    #Beginning Game Start Menu
     while True:
         print("Welcome")
         print("Press enter to begin. ")
         input("")
-        player = init_player(initial_money, stats_start_value)
-        seasons = ["Summer", "Fall", "Winter", "Spring"]
-        time = {"year": 1,
-               "month": 1,
-               "season": 0}
-        events = init_events()
-        spring_events = []
-        summer_events = []
-        fall_events = []
-        winter_events = []
-        for event in events:
-            if event["season"] == "Spring" or event["season"] == "all":
-                spring_events.append(event)
-            if event["season"] == "Summer" or event["season"] == "all":
-                summer_events.append(event)
-            if event["season"] == "Fall" or event["season"] == "all":
-                fall_events.append(event)
-            if event["season"] == "Winter" or event["season"] == "all":
-                winter_events.append(event)
         lose = False
         while lose == False:
             utils.clear_screen()
+            #HUD
             print(f"{seasons[time['season']]}, year {time['year']}, month {time['month']}")
             print_stats(player)
             event = event_selection(season=seasons[time['season']], time=time, spring_events=spring_events, summer_events=summer_events, winter_events=winter_events, fall_events=fall_events)
@@ -160,18 +171,20 @@ def main():
             player_choice = input("Select a choice")
             if player_choice in range(len(event['choices'])):
                 if seasons[time['season']] == "Summer" or seasons[time['season']] == "Spring" or seasons[time['season']] == "Fall" and time['month'] == 1:
-                    harvest_income = event['choices'][player_choice-1]['harvest_income']
-                    crop = event['choices'][player_choice-1]['text']
+                    player['harvest_income'] = event['choices'][player_choice-1]['harvest_income']
+                    print(event['choices'][player_choice-1]['harvest_income'])
+                    print(player['harvest_income'])
+                    player['crop'] = event['choices'][player_choice-1]['text']
                 else:
                     #have impact on player stats
                     pass
             print("result of choice")
             lose = check_loss(player)
             time = pass_time(time)
-            if time['month'] == 3:
-                player['Money'] += harvest_income
-                harvest_income = 0
-                crop = None
+            if time['month'] == 1:
+                player['Money'] += player['harvest_income']
+                player['harvest_income'] = 0
+                player['crop'] = "None"
         print('you lost!')
         print("Play again? ")
         play_again = input("")
