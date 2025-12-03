@@ -1,6 +1,11 @@
 import random
 import farming_sim.utils as utils
 
+#Summary 12/3:
+#All functions left for basic functionality are events + their contents and then UI
+#However, game wouldnt make sense without a regular cost, hence why labor costs are being sketched out right now
+
+
 #Function Creates Player Stats
 def init_player(initial_money, stats_start_value):
     player = {}
@@ -37,7 +42,7 @@ def check_loss(player):
     else:
         return False
 
-#Function selects events from event lists when given the season and time
+#Function selects events from event lists when given the season and time TODO: complete crop options and add monthly labor cost to them
 def event_selection(season, time, spring_events, summer_events, fall_events, winter_events):
     if time['month'] == 1:
         if season == "Spring":
@@ -62,6 +67,8 @@ def event_selection(season, time, spring_events, summer_events, fall_events, win
                     ]}    
         elif season == "Winter":
             event = random.choice(winter_events)                   
+    #elif wages<wage floor and labor_force > critical mass and time['year'] == 3 and season[time['season']] = "Spring" and time['month'] == 2
+        #event == strike event
     else:
         if season == "Spring":
             event = random.choice(spring_events)
@@ -73,7 +80,7 @@ def event_selection(season, time, spring_events, summer_events, fall_events, win
             event = random.choice(winter_events)
     return event
 
-#Function Makes a list of events (Placeholder events for now)
+#Function Makes a list of events (Placeholder events for now) TODO: Complete events list
 def init_events():
     return [
         {
@@ -137,17 +144,23 @@ def select_choice(seasons, time, player, event, player_choice):
             if time['month'] == 1:
                 player['harvest_income'] = event['choices'][player_choice-1]['harvest_income']
                 player['crop'] = event['choices'][player_choice-1]['text']
-                print(f"You planted {player['crop']}!")
+                print(f"You planted {player['crop']}!") #TODO print choice['outcome']
             else:
                 player['Social'] += event['choices'][player_choice-1]['effect']['Social']
                 player['Personal'] += event['choices'][player_choice-1]['effect']['Personal']
                 player['Environmental'] += event['choices'][player_choice-1]['effect']['Environmental']
                 player['Money'] += event['choices'][player_choice-1]['effect']['Money']
+                #clear screen
+                #TODO print choice['outcome']
+                #press enter to continue
         else:
             player['Social'] += event['choices'][player_choice-1]['effect']['Social']
             player['Personal'] += event['choices'][player_choice-1]['effect']['Personal']
             player['Environmental'] += event['choices'][player_choice-1]['effect']['Environmental']
             player['Money'] += event['choices'][player_choice-1]['effect']['Money']
+            #clear screen
+            #TODO print choice['outcome']
+            #press enter to continue
     return player
 
 
@@ -178,7 +191,7 @@ def main():
         time = {"year": 1,
             "month": 1,
             "season": 0}
-        print("Welcome")
+        print("Welcome") # TODO: provide intro blurb and state labor costs
         print("Press enter to begin. ")
         input("")
         lose = False
@@ -189,15 +202,18 @@ def main():
             print_stats(player)
             event = event_selection(season=seasons[time['season']], time=time, spring_events=spring_events, summer_events=summer_events, winter_events=winter_events, fall_events=fall_events)
             display_event(event)
-            #Choice -- isnt working right now
             player_choice = input("Select a choice")
             player = select_choice(seasons, time, player, event, player_choice)
+            #if month == 1
+                #set monthly wages per worker and labor force, if wages are low or labor force is decreased, player['Social'] -= 10
             lose = check_loss(player)
             time = pass_time(time)
+            #Accounting for income and costs TODO create cost function
             if time['month'] == 1:
                 player['Money'] += player['harvest_income']
                 player['harvest_income'] = 0
                 player['crop'] = "None"
+            #player['Money'] -= labor_force*wages*crop_labor_multiplier
         print('You lost!')
         print("Play again? ")
         play_again = input("")
