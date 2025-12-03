@@ -81,9 +81,9 @@ def init_events():
                 "name": "Spring event",
                 "description": "You've been working too hard and your health is suffering.",
                 "choices": [
-                    {"text": "Take a break", "effect": {"personal": 15, "Money": -5}},
-                    {"text": "Push through it", "effect": {"personal": -15, "Money": 5}},
-                    {"text": "Hire temporary help", "effect": {"personal": 5, "Money": -10}}
+                    {"text": "Take a break", "effect": {"Social": 0, "Environmental": 0, "Personal": 15, "Money": -5}},
+                    {"text": "Push through it", "effect": {"Social": 0, "Environmental": 0, "Personal": 15, "Money": -5}},
+                    {"text": "Hire temporary help", "effect": {"Social": 0, "Environmental": 0, "Personal": 15, "Money": -5}}
                 ],
                 "facts": "farmers work very hard"
             },
@@ -92,9 +92,9 @@ def init_events():
                 "name": "Fall event",
                 "description": "You've been working too hard and your health is suffering.",
                 "choices": [
-                    {"text": "Take a break", "effect": {"personal": 15, "Money": -5}},
-                    {"text": "Push through it", "effect": {"personal": -15, "Money": 5}},
-                    {"text": "Hire temporary help", "effect": {"personal": 5, "Money": -10}}
+                    {"text": "Take a break", "effect": {"Social": 0, "Environmental": 0, "Personal": 15, "Money": -5}},
+                    {"text": "Push through it", "effect": {"Social": 0, "Environmental": 0, "Personal": 15, "Money": -5}},
+                    {"text": "Hire temporary help", "effect": {"Social": 0, "Environmental": 0, "Personal": 15, "Money": -5}}
                 ],
                 "facts": "farmers work very hard"
             },
@@ -103,9 +103,9 @@ def init_events():
                 "name": "Winter event",
                 "description": "You've been working too hard and your health is suffering.",
                 "choices": [
-                    {"text": "Take a break", "effect": {"personal": 15, "Money": -5}},
-                    {"text": "Push through it", "effect": {"personal": -15, "Money": 5}},
-                    {"text": "Hire temporary help", "effect": {"personal": 5, "Money": -10}}
+                    {"text": "Take a break", "effect": {"Social": 0, "Environmental": 0, "Personal": 15, "Money": -5}},
+                    {"text": "Push through it", "effect": {"Social": 0, "Environmental": 0, "Personal": 15, "Money": -5}},
+                    {"text": "Hire temporary help", "effect": {"Social": 0, "Environmental": 0, "Personal": 15, "Money": -5}}
                 ],
                 "facts": "farmers work very hard"
             },
@@ -114,9 +114,9 @@ def init_events():
                 "name": "Summer event",
                 "description": "You've been working too hard and your health is suffering.",
                 "choices": [
-                    {"text": "Take a break", "effect": {"personal": 15, "Money": -5}},
-                    {"text": "Push through it", "effect": {"personal": -15, "Money": 5}},
-                    {"text": "Hire temporary help", "effect": {"personal": 5, "Money": -10}}
+                    {"text": "Take a break", "effect": {"Social": 0, "Environmental": 0, "Personal": 15, "Money": -5}},
+                    {"text": "Push through it", "effect": {"Social": 0, "Environmental": 0, "Personal": 15, "Money": -5}},
+                    {"text": "Hire temporary help", "effect": {"Social": 0, "Environmental": 0, "Personal": 15, "Money": -5}}
                 ],
                 "facts": "farmers work very hard"
             }
@@ -180,12 +180,17 @@ def main():
                     if time['month'] == 1:
                         player['harvest_income'] = event['choices'][player_choice-1]['harvest_income']
                         player['crop'] = event['choices'][player_choice-1]['text']
+                        print(f"You planted {player['crop']}!")
                     else:
-                        print("random event impacts stats") #TODO make random event impact stats here
+                        player['Social'] += event['choices'][player_choice-1]['effect']['Social']
+                        player['Personal'] += event['choices'][player_choice-1]['effect']['Personal']
+                        player['Environmental'] += event['choices'][player_choice-1]['effect']['Environmental']
+                        player['Money'] += event['choices'][player_choice-1]['effect']['Money']
                 else:
-                    #TODO make random event impact stats here
-                    print("random event impacts stats")
-                    pass
+                    player['Social'] += event['choices'][player_choice-1]['effect']['Social']
+                    player['Personal'] += event['choices'][player_choice-1]['effect']['Personal']
+                    player['Environmental'] += event['choices'][player_choice-1]['effect']['Environmental']
+                    player['Money'] += event['choices'][player_choice-1]['effect']['Money']
             lose = check_loss(player)
             time = pass_time(time)
             if time['month'] == 1:
