@@ -212,6 +212,7 @@ def main():
             print(f"{seasons[time['season']]}, year {time['year']}, month {time['month']}")
             print_stats(player)
             event = event_selection(season=seasons[time['season']], time=time, spring_events=spring_events, summer_events=summer_events, winter_events=winter_events, fall_events=fall_events)
+            #event choice selection validation
             while True:
                 display_event(event, seasons=seasons, time=time)
                 player_choice = input("Select a choice")
@@ -230,7 +231,18 @@ def main():
                     print("Select a valid choice. ")
             player = select_choice(seasons, time, player, event, player_choice)
             if time['month'] == 1:
-                hourly_wage = input("What hourly wage will you pay your workers? The minimum wage is 10 dollars. ")
+                #Wage selection validation
+                while True:
+                    hourly_wage = input("What hourly wage will you pay your workers? " \
+                    f"The minimum wage is {minimum_acceptable_wage} dollars."
+                    "\n     Wage: $")
+                    if hourly_wage.isdigit():
+                        if int(hourly_wage) <= 0:
+                            print("Pleae select a valid wage. ")
+                        else:
+                            break
+                    else:
+                        print("Please select a valid wage. ")
                 wages = int(hourly_wage)
                 player["Monthly Labor Costs"] = int(wages)*labor_force
                 utils.clear_screen
@@ -240,6 +252,7 @@ def main():
                     # anger_counter += 1
                     # if anger_counter == 3:
                     #     print("Your workers have unionized. Wages cannot go below 15. ")
+                    #     minimum_acceptable_wage = 15
                 input("Press enter to continue ")
             lose = check_loss(player)
             time = pass_time(time)
