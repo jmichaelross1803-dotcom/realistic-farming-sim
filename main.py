@@ -196,7 +196,7 @@ def main():
         stats_start_value = 100
         minimum_acceptable_wage = 10
         labor_force = 20
-        anger_counter = 0
+        # anger_counter = 0
         player = init_player(initial_money, stats_start_value)
         time = {"year": 1,
             "month": 1,
@@ -212,8 +212,22 @@ def main():
             print(f"{seasons[time['season']]}, year {time['year']}, month {time['month']}")
             print_stats(player)
             event = event_selection(season=seasons[time['season']], time=time, spring_events=spring_events, summer_events=summer_events, winter_events=winter_events, fall_events=fall_events)
-            display_event(event, seasons=seasons, time=time)
-            player_choice = input("Select a choice")
+            while True:
+                display_event(event, seasons=seasons, time=time)
+                player_choice = input("Select a choice")
+                if player_choice.isdigit():
+                    if 1 > int(player_choice) or int(player_choice) > len(event["choices"]):
+                        utils.clear_screen()
+                        print(f"{seasons[time['season']]}, year {time['year']}, month {time['month']}")
+                        print_stats(player)
+                        print("Select a valid choice. ")
+                    else:
+                        break
+                else:
+                    utils.clear_screen()
+                    print(f"{seasons[time['season']]}, year {time['year']}, month {time['month']}")
+                    print_stats(player)
+                    print("Select a valid choice. ")
             player = select_choice(seasons, time, player, event, player_choice)
             if time['month'] == 1:
                 hourly_wage = input("What hourly wage will you pay your workers? The minimum wage is 10 dollars. ")
