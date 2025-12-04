@@ -192,13 +192,17 @@ def main():
             winter_events.append(event)
     #Beginning Game Start Menu
     while True:
-        initial_money = 5000
+        initial_money = 2000
         stats_start_value = 100
+        minimum_acceptable_wage = 10
+        labor_force = 20
+        anger_counter = 0
         player = init_player(initial_money, stats_start_value)
         time = {"year": 1,
             "month": 1,
             "season": 0}
-        print("Welcome") # TODO: provide intro blurb and state labor costs
+        print("Welcome to your farm! You have 200 acres out in rural South Carolina. " \
+        "\nYou have 20 energetic laborers and a community to support! Don't let them down! ") 
         print("Press enter to begin. ")
         input("")
         lose = False
@@ -211,8 +215,18 @@ def main():
             display_event(event, seasons=seasons, time=time)
             player_choice = input("Select a choice")
             player = select_choice(seasons, time, player, event, player_choice)
-            #if month == 1
-                #set monthly wages per worker and labor force, if wages are low or labor force is decreased, player['Social'] -= 10
+            if time['month'] == 1:
+                hourly_wage = input("What hourly wage will you pay your workers? The minimum wage is 10 dollars. ")
+                wages = int(hourly_wage)
+                player["Monthly Labor Costs"] = int(wages)*labor_force
+                utils.clear_screen
+                if int(wages) < minimum_acceptable_wage:
+                    print("Your workers do not like that. ")
+                    player['Social'] -= 25
+                    # anger_counter += 1
+                    # if anger_counter == 3:
+                    #     print("Your workers have unionized. Wages cannot go below 15. ")
+                input("Press enter to continue ")
             lose = check_loss(player)
             time = pass_time(time)
             #Accounting for income and costs TODO create cost function
@@ -220,7 +234,7 @@ def main():
                 player['Money'] += player['Harvest Income']
                 player['Harvest Income'] = 0
                 player['Crop'] = "None"
-            #player['Money'] -= labor_force*wages*crop_labor_multiplier
+            player['Money'] -= player["Monthly Labor Costs"]
         print('You lost!')
         print("Play again? ")
         play_again = input("")
