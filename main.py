@@ -14,7 +14,7 @@ def init_player(initial_money, stats_start_value):
     player['Environmental'] = stats_start_value
     player['Social'] = stats_start_value
     player['Crop'] = "None"
-    player['harvest_income'] = 0
+    player['Harvest Income'] = 0
     return player
 
 #Function Displays Player Stats
@@ -42,28 +42,28 @@ def check_loss(player):
     else:
         return False
 
-#Function selects events from event lists when given the season and time TODO: complete crop options and add monthly labor cost to them
+#Function selects events from event lists when given the season and time TODO: complete crop options and add monthly labor cost and "effect" (mostly environmental) to them
 def event_selection(season, time, spring_events, summer_events, fall_events, winter_events):
     if time['month'] == 1:
         if season == "Spring":
             event = {"name": "Choose which Spring crops to plant! ",
                     "description": "Its spring!!",
                     "choices": [
-                        {"text": "corn", "harvest_income": 2000}
+                        {"text": "Monocrop Corn", "Harvest Income": 2000, "labor_cost_multiplier": 1.0, "effect": {"Social": 0, "Environmental": -10, "Personal": 0, "Money": -150}}
                     ]
                     }
         elif season == "Summer":
             event = {"name": "Choose which Summer crops to plant! ",
                     "description": "Summer time is now... ",
                     "choices": [
-                        {"text": "Monocrop Tomatoes", "harvest_income": 2000},
-                        {"text": "Three Sisters (corn, squash, beans)", "harvest_income": 1250}
+                        {"text": "Monocrop Tomatoes", "Harvest Income": 2000, "labor_cost_multiplier": 1.0, "effect": {"Social": 0, "Environmental": -10, "Personal": 0, "Money": -150}},
+                        {"text": "Three Sisters (corn, squash, beans)", "Harvest Income": 1250, "labor_cost_multiplier": 1.3, "effect": {"Social": 0, "Environmental": 10, "Personal": 0, "Money": -150}}
                     ]}
         elif season == "Fall":
             event = {"name": "Choose which Fall crops to plant! ",
                     "description": "siduf",
                     "choices": [
-                        {"text": "corn", "harvest_income": 2000}
+                        {"text": "corn", "Harvest Income": 2000, "labor_cost_multiplier": 1.0, "effect": {"Social": 0, "Environmental": -10, "Personal": 0, "Money": -150}}
                     ]}    
         elif season == "Winter":
             event = random.choice(winter_events)                   
@@ -130,21 +130,28 @@ def init_events():
             ]
 
 #Displays relevant event information
-def display_event(event):
+def display_event(event, seasons, time):
     print(f"{event['name']}: ")
     print("")
     print(f"--{event["description"]}")
     for i, choice in enumerate(event['choices'], start=1):
         print(f"Choice {i}: {choice['text']}")
+        if seasons[time['season']] == "Summer" or seasons[time['season']] == "Spring" or seasons[time['season']] == "Fall":
+            if time['month'] == 1:
+                print(f"    Cost: {choice['effect']['Money']}; Harvest income: {choice['Harvest Income']} | Labor Cost Multiplier {choice['labor_cost_multiplier']}")
 
 def select_choice(seasons, time, player, event, player_choice):
     player_choice = int(player_choice)
     if 1 <= player_choice <= len(event['choices']):
         if seasons[time['season']] == "Summer" or seasons[time['season']] == "Spring" or seasons[time['season']] == "Fall":
             if time['month'] == 1:
-                player['harvest_income'] = event['choices'][player_choice-1]['harvest_income']
-                player['crop'] = event['choices'][player_choice-1]['text']
-                print(f"You planted {player['crop']}!") #TODO print choice['outcome']
+                player['Harvest Income'] = event['choices'][player_choice-1]['Harvest Income']
+                player['Crop'] = event['choices'][player_choice-1]['text']
+                player['Social'] += event['choices'][player_choice-1]['effect']['Social']
+                player['Personal'] += event['choices'][player_choice-1]['effect']['Personal']
+                player['Environmental'] += event['choices'][player_choice-1]['effect']['Environmental']
+                player['Money'] += event['choices'][player_choice-1]['effect']['Money']
+                print(f"You planted {player['Crop']}!") #TODO print choice['outcome']
             else:
                 player['Social'] += event['choices'][player_choice-1]['effect']['Social']
                 player['Personal'] += event['choices'][player_choice-1]['effect']['Personal']
@@ -201,7 +208,7 @@ def main():
             print(f"{seasons[time['season']]}, year {time['year']}, month {time['month']}")
             print_stats(player)
             event = event_selection(season=seasons[time['season']], time=time, spring_events=spring_events, summer_events=summer_events, winter_events=winter_events, fall_events=fall_events)
-            display_event(event)
+            display_event(event, seasons=seasons, time=time)
             player_choice = input("Select a choice")
             player = select_choice(seasons, time, player, event, player_choice)
             #if month == 1
@@ -210,9 +217,9 @@ def main():
             time = pass_time(time)
             #Accounting for income and costs TODO create cost function
             if time['month'] == 1:
-                player['Money'] += player['harvest_income']
-                player['harvest_income'] = 0
-                player['crop'] = "None"
+                player['Money'] += player['Harvest Income']
+                player['Harvest Income'] = 0
+                player['Crop'] = "None"
             #player['Money'] -= labor_force*wages*crop_labor_multiplier
         print('You lost!')
         print("Play again? ")
