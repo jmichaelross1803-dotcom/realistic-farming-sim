@@ -1,9 +1,8 @@
 import random
 import farming_sim.utils as utils
 
-#Summary 12/3:
-#All functions left for basic functionality are events + their contents and then UI
-#However, game wouldnt make sense without a regular cost, hence why labor costs are being sketched out right now
+#Summary 12/4:
+#Basic functionality is here. All that is left is event input, balancing, and UI
 
 
 #Function Creates Player Stats
@@ -35,7 +34,7 @@ def pass_time(time):
         time['season'] = 0
     return time
 
-#Function Checks if The Player Has lost
+#Function Checks if The Player Has lost TODO Make special loss statements for each stat reaching zero
 def check_loss(player):
     if player['Money'] <= 0 or player['Personal'] <= 0 or player['Environmental'] <= 0 or player['Social'] <= 0:
         return True
@@ -247,16 +246,22 @@ def main():
                 player["Monthly Labor Costs"] = int(wages)*labor_force
                 utils.clear_screen
                 if int(wages) < minimum_acceptable_wage:
+                    #if anger_counter < 3
                     print("Your workers do not like that. ")
                     player['Social'] -= 25
-                    # anger_counter += 1
-                    # if anger_counter == 3:
+                    # 
+                    #elif anger_counter == 3:
                     #     print("Your workers have unionized. Wages cannot go below 15. ")
                     #     minimum_acceptable_wage = 15
+                    #     player['Social'] -= 30
+                    #anger_counter += 1
+                    #elif anger_counter == 4:
+                    #   print("Your workers have seized the farm. ")
+                    #   player['Social'] -= 100
                 input("Press enter to continue ")
             lose = check_loss(player)
             time = pass_time(time)
-            #Accounting for income and costs TODO create cost function
+            #Accounting for income and costs TODO make into function
             if time['month'] == 1:
                 player['Money'] += player['Harvest Income']
                 player['Harvest Income'] = 0
@@ -264,11 +269,14 @@ def main():
             player['Money'] -= player["Monthly Labor Costs"]
         print('You lost!')
         print("Play again? ")
-        play_again = input("")
-        if play_again == "y":
-            pass
-        elif play_again == "n":
-            quit()
+        while True:
+            play_again = input("")
+            if play_again == "y":
+                break
+            elif play_again == "n":
+                quit()
+            else:
+                print("Please enter 'y' or 'n'")
 
 if __name__ == "__main__":
     main()
