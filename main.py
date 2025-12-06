@@ -48,7 +48,9 @@ def event_selection(season, time, spring_events, summer_events, fall_events, win
             event = {"name": "Choose which Spring crops to plant! ",
                     "description": "Its spring!!",
                     "choices": [
-                        {"text": "Monocrop Corn", "Harvest Income": 2000, "labor_cost_multiplier": 1.0, "effect": {"Social": 0, "Environmental": -10, "Personal": 0, "Money": -150}}
+                        {"text": "Monocrop Radishes", "Harvest Income": 2000, "labor_cost_multiplier": 1.0, "effect": {"Social": 0, "Environmental": -10, "Personal": 0, "Money": -150}},
+                        {"text": "Tomato and Thyme Companion Planting", "Harvest Income": 2000, "labor_cost_multiplier": 1.5, "effect": {"Social": 0, "Environmental": 10, "Personal": 0, "Money": -150}},
+                        {"text": "Monocrop Carrot", "Harvest Income": 2000, "labor_cost_multiplier": 1.0, "effect": {"Social": 0, "Environmental": -10, "Personal": 0, "Money": -150}}
                     ]
                     }
         elif season == "Summer":
@@ -56,13 +58,16 @@ def event_selection(season, time, spring_events, summer_events, fall_events, win
                     "description": "Summer time is now... ",
                     "choices": [
                         {"text": "Monocrop Tomatoes", "Harvest Income": 2000, "labor_cost_multiplier": 1.0, "effect": {"Social": 0, "Environmental": -10, "Personal": 0, "Money": -150}},
-                        {"text": "Three Sisters (corn, squash, beans)", "Harvest Income": 1250, "labor_cost_multiplier": 1.3, "effect": {"Social": 0, "Environmental": 10, "Personal": 0, "Money": -150}}
+                        {"text": "Three Sisters (corn, squash, beans)", "Harvest Income": 1250, "labor_cost_multiplier": 1.5, "effect": {"Social": 0, "Environmental": 25, "Personal": 0, "Money": -90}},
+                        {"text": "No-Till Cowpeas", "Harvest Income": 1750, "labor_cost_multiplier": .6, "effect": {"Social": 0, "Environmental": 0, "Personal": 10, "Money": -350}}
                     ]}
         elif season == "Fall":
             event = {"name": "Choose which Fall crops to plant! ",
                     "description": "siduf",
                     "choices": [
-                        {"text": "corn", "Harvest Income": 2000, "labor_cost_multiplier": 1.0, "effect": {"Social": 0, "Environmental": -10, "Personal": 0, "Money": -150}}
+                        {"text": "Monocrop Corn", "Harvest Income": 2000, "labor_cost_multiplier": 1.0, "effect": {"Social": 0, "Environmental": -10, "Personal": 0, "Money": -150}},
+                        {"text": "Tomato and Wheat Intercropping", "Harvest Income": 1750, "labor_cost_multiplier": 1.5, "effect": {"Social": 0, "Environmental": 15, "Personal": 0, "Money": -175}},
+                        {"text": "Arugula and Beet Intercropping", "Harvest Income": 1500, "labor_cost_multiplier": 1.5, "effect": {"Social": 0, "Environmental": 25, "Personal": 0, "Money": -175}},
                     ]}    
         elif season == "Winter":
             event = random.choice(winter_events)                   
