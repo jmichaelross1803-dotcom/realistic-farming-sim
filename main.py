@@ -59,7 +59,7 @@ def event_selection(season, time, spring_events, summer_events, fall_events, win
                     "choices": [
                         {"text": "Monocrop Tomatoes", "Harvest Income": 2000, "labor_cost_multiplier": 1.0, "effect": {"Social": 0, "Environmental": -10, "Personal": 0, "Money": -150}},
                         {"text": "Three Sisters (corn, squash, beans)", "Harvest Income": 1250, "labor_cost_multiplier": 1.5, "effect": {"Social": 0, "Environmental": 25, "Personal": 0, "Money": -90}},
-                        {"text": "No-Till Cowpeas", "Harvest Income": 1750, "labor_cost_multiplier": .6, "effect": {"Social": 0, "Environmental": 0, "Personal": 10, "Money": -350}}
+                        {"text": "No-Till Cowpeas", "Harvest Income": 1250, "labor_cost_multiplier": .6, "effect": {"Social": 0, "Environmental": 0, "Personal": 10, "Money": -350}}
                     ]}
         elif season == "Fall":
             event = {"name": "Choose which Fall crops to plant! ",
@@ -71,9 +71,9 @@ def event_selection(season, time, spring_events, summer_events, fall_events, win
                     ]}    
         elif season == "Winter":
             event = random.choice(winter_events)                   
-    #elif wages<wage floor and labor_force > critical mass and time['year'] == 3 and season[time['season']] = "Spring" and time['month'] == 2
-        #event == strike event
     else:
+        #if wages<wage floor and labor_force > critical mass and time['year'] == 3 and season[time['season']] = "Spring" and time['month'] == 2
+            #event == strike event
         if season == "Spring":
             event = random.choice(spring_events)
         elif season == "Summer":
@@ -99,6 +99,17 @@ def init_events():
                 "facts": "farmers work very hard"
             },
             {
+                "season": "Summer",
+                "name": "Deer eat your crops",
+                "description": "Deer eat your crops. You suffer a loss of income.",
+                "choices": [
+                    {"text": "Install fences", "effect": {"Social": 0, "Environmental": -5, "Personal": 0, "Money": -10}}, 
+                    {"text": "Shoot the deer with your Springfield 30 aught 6", "effect": {"Social": 0, "Environmental": 5, "Personal": 0, "Money": 10}},
+                    {"text": "Do nothing", "effect": {"Social": 0, "Environmental": -5, "Personal": 0, "Money": -45}},
+                ],
+                "facts": "Deer feeding on crops is a common challenge faced by farmers, but there are ways to reduce and prevent it."
+            },
+            {
                 "season": "Fall",
                 "name": "Fall event",
                 "description": "You've been working too hard and your health is suffering.",
@@ -121,16 +132,27 @@ def init_events():
                 "facts": "farmers work very hard"
             },
             {
-                "season": "Summer",
-                "name": "Summer event",
-                "description": "You've been working too hard and your health is suffering.",
+                "season": "Winter",
+                "name": "Hoop house breaks",
+                "description": "Strong winds broke the frame of one of your hoop houses.",
                 "choices": [
-                    {"text": "Take a break", "effect": {"Social": 0, "Environmental": 0, "Personal": 15, "Money": -5}},
-                    {"text": "Push through it", "effect": {"Social": 0, "Environmental": 0, "Personal": -100, "Money": -5}},
-                    {"text": "Hire temporary help", "effect": {"Social": 0, "Environmental": 0, "Personal": 15, "Money": -5}}
+                    {"text": "Pay to get the hoop house fixed", "effect": {"Social": 0, "Environmental": 0, "Personal": -5, "Money": -10}}, 
+                    {"text": "Fix the hoop house yourself", "effect": {"Social": 0, "Environmental": 0, "Personal": -10, "Money": -5}},
+                    {"text": "Do nothing", "effect": {"Social": 0, "Environmental": 0, "Personal": -5, "Money": -20}}
                 ],
-                "facts": "farmers work very hard"
+                "facts": "Winds exert high pressure on and can even break farm structures."
             }
+,
+            {
+                "season": "Winter",
+                "name": "Hail",
+                "description": "Hail damages your crops, causing a slight decline in income.",
+                "choices": [
+                    {"text": "Continue", "effect": {"Social": 0, "Environmental": -5, "Personal": -5, "Money": -5}}, 
+                ],
+                "facts": "Hail is a common threat to crops, but many varieties have been developed for their natural resistance."
+            }
+
             ]
 
 #Displays relevant event information
@@ -161,17 +183,17 @@ def select_choice(seasons, time, player, event, player_choice):
                 player['Personal'] += event['choices'][player_choice-1]['effect']['Personal']
                 player['Environmental'] += event['choices'][player_choice-1]['effect']['Environmental']
                 player['Money'] += event['choices'][player_choice-1]['effect']['Money']
-                #clear screen
-                #TODO print choice['outcome']
-                #press enter to continue
+                utils.clear_screen()
+                print(event['facts'])
+                input("Press enter to continue. ")
         else:
             player['Social'] += event['choices'][player_choice-1]['effect']['Social']
             player['Personal'] += event['choices'][player_choice-1]['effect']['Personal']
             player['Environmental'] += event['choices'][player_choice-1]['effect']['Environmental']
             player['Money'] += event['choices'][player_choice-1]['effect']['Money']
-            #clear screen
-            #TODO print choice['outcome']
-            #press enter to continue
+            utils.clear_screen()
+            print(event['facts'])
+            input("Press enter to continue. ")
     return player
 
 
@@ -248,7 +270,10 @@ def main():
                     else:
                         print("Please select a valid wage. ")
                 wages = int(hourly_wage)
-                player["Monthly Labor Costs"] = int(wages)*labor_force
+                if seasons[time['season']] != "Winter":
+                    player["Monthly Labor Costs"] = int(wages)*labor_force*event['choices'][int(player_choice)-1]['labor_cost_multiplier']
+                else:
+                    player["Monthly Labor Costs"] = 0
                 utils.clear_screen
                 if int(wages) < minimum_acceptable_wage:
                     #if anger_counter < 3
