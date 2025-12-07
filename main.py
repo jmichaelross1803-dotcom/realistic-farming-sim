@@ -1,10 +1,6 @@
 import random
 import farming_sim.utils as utils
 
-#Summary 12/4:
-#Basic functionality is here. All that is left is event input, balancing, and UI
-
-
 #Function Creates Player Stats
 def init_player(initial_money, stats_start_value):
     player = {}
