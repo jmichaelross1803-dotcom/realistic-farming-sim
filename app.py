@@ -1,0 +1,119 @@
+from flask import Flask, render_template, session, redirect, url_for, request
+import farming_sim.main as game
+
+app = Flask(__name__)
+app.secret_key = 'ross1234'  # Required for sessions
+
+@app.route('/')
+def index():
+    """Start page - welcome screen"""
+    return render_template('index.html')
+
+@app.route('/start', methods=['POST'])
+def start_game():
+    """Initialize a new game"""
+    # Initialize player and time
+    player = game.init_player(initial_money=2000, stats_start_value=100)
+    time = {"year": 1, "month": 1, "season": 0}
+
+    # Store in session
+    session['player'] = player
+    session['time'] = time
+    session['seasons'] = ["Summer", "Fall", "Winter", "Spring"]
+
+    # Initialize events
+    events = game.init_events()
+    spring_events = [e for e in events if e.get("season") == "Spring"]
+    summer_events = [e for e in events if e.get("season") == "Summer"]
+    fall_events = [e for e in events if e.get("season") == "Fall"]
+    winter_events = [e for e in events if e.get("season") == "Winter"]
+
+    session['spring_events'] = spring_events
+    session['summer_events'] = summer_events
+    session['fall_events'] = fall_events
+    session['winter_events'] = winter_events
+
+    return redirect(url_for('game_view'))
+
+@app.route('/game')
+def game_view():
+    """Main game view - shows current event and stats"""
+    if 'player' not in session:
+        return redirect(url_for('index'))
+
+    player = session['player']
+    time = session['time']
+    seasons = session['seasons']
+
+    # Get current event
+    event = game.event_selection(
+        season=seasons[time['season']],
+        time=time,
+        spring_events=session['spring_events'],
+        summer_events=session['summer_events'],
+        fall_events=session['fall_events'],
+        winter_events=session['winter_events']
+    )
+
+    return render_template('game.html',
+                         player=player,
+                         time=time,
+                         seasons=seasons,
+                         event=event)
+
+@app.route('/choice', methods=['POST'])
+def make_choice():
+    """Handle player choice"""
+    if 'player' not in session:
+        return redirect(url_for('index'))
+
+    choice_index = int(request.form.get('choice'))
+    player = session['player']
+    time = session['time']
+    seasons = session['seasons']
+
+    # Get current event
+    event = game.event_selection(
+        season=seasons[time['season']],
+        time=time,
+        spring_events=session['spring_events'],
+        summer_events=session['summer_events'],
+        fall_events=session['fall_events'],
+        winter_events=session['winter_events']
+    )
+
+    # Apply choice
+    player = game.select_choice(seasons, time, player, event, choice_index)
+
+    # Check for loss
+    if game.check_loss(player):
+        session['player'] = player
+        return redirect(url_for('game_over'))
+
+    # Pass time
+    time = game.pass_time(time)
+
+    # Handle harvest (if month 1 after passing time)
+    if time['month'] == 1:
+        player['Money'] += player.get('Harvest Income', 0)
+        player['Harvest Income'] = 0
+        player['Crop'] = "None"
+
+    # Handle labor costs
+    if 'Monthly Labor Costs' in player:
+        player['Money'] -= player['Monthly Labor Costs']
+
+    # Save updated state
+    session['player'] = player
+    session['time'] = time
+
+    return redirect(url_for('game_view'))
+
+@app.route('/game-over')
+def game_over():
+    """Display game over screen"""
+    player = session.get('player', {})
+    return render_template('game_over.html', player=player)
+
+if __name__ == '__main__':
+    app.run(debug=True, port=5000)
