@@ -1,0 +1,13 @@
+{% extends "base.html" %} {% block content %}
+<section class="welcome">
+    <h2> Welcome to Your Farm</h2>
+    <p>You have 200 acres out in rural South Carolina.</p>
+    <p>
+        You have 20 energetic laborers and a community to support! Don't let them down.
+    </p>
+
+    <form method="POST" action="{{ url_for('start_game') }}">
+        <button type="submit" class="btn-primary">Start Game</button>
+    </form>
+</section>
+{% endblock %}

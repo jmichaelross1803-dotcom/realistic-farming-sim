@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Farming Simulator</title>
+        <link
+            rel="stylesheet"
+            href="{{ url_for('static', filename='style.css') }}"
+        />
+    </head>
+    <body>
+        <header>
+            <h1>Farming Simulator</h1>
+        </header>
+        <main>{% block content %}{% endblock %}</main>
+        <footer>
+            <p>
+                Make decisions that balance personal, environmental, social, and economic wellbeing. 
+            </p>
+        </footer>
+    </body>
+</html>
