@@ -1,0 +1,63 @@
+{% extends "base.html"} {% block content %}
+<section class="game-view">
+    <div class="stats-bar">
+        <div class="time_display">
+            <h3>
+                {{ seasons[time['season']] }}, Year {{ time['year'] }}, Month {{ time['month'] }}
+            </h3>
+        </div>
+        <div class="stats-grid">
+            <div class="stat">
+                <span class="stat-label">Money</span>
+                <span class="stat-value">${{ player['Money'] }}</span>
+            <div class="stat">
+                <span class="stat-label">Personal</span>
+                <span class="stat-value">${{ player['Personal'] }}</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Environmental</span>
+                <span class="stat-value">{{ player['Environmental'] }}</span>
+            </div>
+            <div class="stat"> 
+                <span class="stat-label">Social</span>
+                <span class="stat-value">{{ player['Social'] }}</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="event-selection">
+        <h2>{{ event['name'] }}</h2>
+        <p class="event-description">{{ event['description'] }}</p>
+    
+        <form 
+            method="POST"
+            action="{{ url_for('make_choice') }}"
+            class="choices-form"
+        >
+            {% for choice in event['choices'] %}
+            <div class="choice-option">
+                <button
+                    type="submit"
+                    name="choice"
+                    value="{{ loop.index }}"
+                    class="choice-button"
+                >
+                    <span class="choice-number">{{ loop.index }}"</span>
+                    <span class="choice-text">{{ choice['text'] }}</span>
+                    {% if 'effect' in choice %}
+                    <span class="choice-effects">
+                        {% for stat, change in choice['effect'].items() %} {% if change != 0
+                        %}
+                        <span class="effect {{ 'positive' if change > 0 else 'negative'}}">
+                            {{ stat }}: {{ '+' if change > 0 else ''}}{{ change }}
+                        </span>
+                        {% endif %} {% endfor %}
+                    </span>
+                    {% endif %}
+                </button>
+            </div>
+            {% endfor %}
+    </form>
+    </div>
+</section>
+{% endblock %}

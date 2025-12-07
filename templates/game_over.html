@@ -1,0 +1,18 @@
+{% extends "base.html" %} {% block content %}
+<section class="game-over">
+  <h2>Game Over</h2>
+  <p>Your farming journey has ended.</p>
+
+  <div class="final-stats">
+    <h3>Final Stats:</h3>
+    <ul>
+      <li>Money: ${{ player.get('Money', 0) }}</li>
+      <li>Personal: {{ player.get('Personal', 0) }}</li>
+      <li>Environmental: {{ player.get('Environmental', 0) }}</li>
+      <li>Social: {{ player.get('Social', 0) }}</li>
+    </ul>
+  </div>
+
+  <a href="{{ url_for('index') }}" class="btn-primary">Play Again</a>
+</section>
+{% endblock %}
