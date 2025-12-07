@@ -222,7 +222,7 @@ def main():
         stats_start_value = 100
         minimum_acceptable_wage = 10
         labor_force = 20
-        # anger_counter = 0
+        anger_counter = 0
         player = init_player(initial_money, stats_start_value)
         time = {"year": 1,
             "month": 1,
@@ -276,18 +276,17 @@ def main():
                     player["Monthly Labor Costs"] = 0
                 utils.clear_screen
                 if int(wages) < minimum_acceptable_wage:
-                    #if anger_counter < 3
-                    print("Your workers do not like that. ")
-                    player['Social'] -= 25
-                    # 
-                    #elif anger_counter == 3:
-                    #     print("Your workers have unionized. Wages cannot go below 15. ")
-                    #     minimum_acceptable_wage = 15
-                    #     player['Social'] -= 30
-                    #anger_counter += 1
-                    #elif anger_counter == 4:
-                    #   print("Your workers have seized the farm. ")
-                    #   player['Social'] -= 100
+                    if anger_counter < 3:
+                        print("Your workers do not like that. ")
+                        player['Social'] -= 25
+                    elif anger_counter == 3:
+                         print("Your workers have unionized. Wages cannot go below 15. ")
+                         minimum_acceptable_wage = 15
+                         player['Social'] -= 30
+                    elif anger_counter == 4:
+                       print("Your workers have seized the farm. ")
+                       player['Social'] = 0
+                    anger_counter += 1
                 input("Press enter to continue ")
             lose = check_loss(player)
             time = pass_time(time)
