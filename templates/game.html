@@ -1,4 +1,4 @@
-{% extends "base.html"} {% block content %}
+{% extends "base.html" %} {% block content %}
 <section class="game-view">
     <div class="stats-bar">
         <div class="time_display">
@@ -22,6 +22,14 @@
                 <span class="stat-label">Social</span>
                 <span class="stat-value">{{ player['Social'] }}</span>
             </div>
+            {% if player.get('Harvest Income', 0) > 0 %}
+            <div class="harvest-notice">
+            <p>
+                You will harvest {{ player['Crop'] }} for ${{ player['Harvest Income'] }}
+                next month!
+            </p>
+            </div>
+            {% endif %}
         </div>
     </div>
 

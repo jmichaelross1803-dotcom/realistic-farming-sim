@@ -55,7 +55,16 @@ def game_view():
         winter_events=session['winter_events']
     )
 
-    return render_template('game.html',
+    harvest_income = player.get('Harvest Income', 0)
+    if harvest_income > 0:
+        return render_template('game.html',
+                         player=player,
+                         time=time,
+                         seasons=seasons,
+                         event=event,
+                         harvest_income=harvest_income)
+    else:
+        return render_template('game.html',
                          player=player,
                          time=time,
                          seasons=seasons,
@@ -109,14 +118,6 @@ def make_choice():
 
     return redirect(url_for('game_view'))
 
-@app.route('/wage', methods=['GET', 'POST'])
-def set_wage():
-    if request.method == 'POST':
-        wage = int(request.form.get('wage'))
-        # Handle wage logic
-        return redirect(url_for('game_view'))
-
-    return render_template('wage.html', minimum_wage=10)
 
 
 @app.route('/game-over')
