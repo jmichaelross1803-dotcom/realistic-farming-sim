@@ -109,6 +109,16 @@ def make_choice():
 
     return redirect(url_for('game_view'))
 
+@app.route('/wage', methods=['GET', 'POST'])
+def set_wage():
+    if request.method == 'POST':
+        wage = int(request.form.get('wage'))
+        # Handle wage logic
+        return redirect(url_for('game_view'))
+
+    return render_template('wage.html', minimum_wage=10)
+
+
 @app.route('/game-over')
 def game_over():
     """Display game over screen"""

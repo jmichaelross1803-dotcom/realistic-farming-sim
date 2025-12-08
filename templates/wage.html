@@ -1,0 +1,8 @@
+{% extends "base.html" %} {% block content %}
+<form method="POST">
+    <label>What hourly wage will you pay your workers</label>
+    <p>Minimum wage: ${{ minimum_wage }}</p>
+    <input type="number" name="wage" min="1" required />
+    <button type="submit">Set Wage</button>
+</form>
+{% endblock %}
