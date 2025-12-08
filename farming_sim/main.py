@@ -179,17 +179,17 @@ def select_choice(seasons, time, player, event, player_choice):
                 player['Personal'] += event['choices'][player_choice-1]['effect']['Personal']
                 player['Environmental'] += event['choices'][player_choice-1]['effect']['Environmental']
                 player['Money'] += event['choices'][player_choice-1]['effect']['Money']
-                utils.clear_screen()
-                print(event['facts'])
-                input("Press enter to continue. ")
+                # utils.clear_screen()
+                # print(event['facts'])
+                # input("Press enter to continue. ") # only for terminal
         else:
             player['Social'] += event['choices'][player_choice-1]['effect']['Social']
             player['Personal'] += event['choices'][player_choice-1]['effect']['Personal']
             player['Environmental'] += event['choices'][player_choice-1]['effect']['Environmental']
             player['Money'] += event['choices'][player_choice-1]['effect']['Money']
-            utils.clear_screen()
-            print(event['facts'])
-            input("Press enter to continue. ")
+            # utils.clear_screen()
+            # print(event['facts'])
+            # input("Press enter to continue. ") #only for terminal
     return player
 
 
