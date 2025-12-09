@@ -301,7 +301,7 @@ def init_events():
             {"text": "pay for his care", "effect": {"Social": 7, "Environmental": 0, "Personal": 3, "Money": -300}},
             {"text": "tell him to figure it out", "effect": {"Social": -7, "Environmental": 0, "Personal": -3, "Money": 0}}
         ],
-        "facts": "only ~52% of crop workers have health insurance"
+        "facts": "only ~52 percent of crop workers have health insurance"
     },
     {
         "season": "All",
