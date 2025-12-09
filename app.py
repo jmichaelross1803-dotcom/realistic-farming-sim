@@ -55,6 +55,9 @@ def game_view():
         winter_events=session['winter_events']
     )
 
+    if event:
+        session['current_event'] = event
+
     harvest_income = player.get('Harvest Income', 0)
     if harvest_income > 0:
         return render_template('game.html',
@@ -82,14 +85,16 @@ def make_choice():
     seasons = session['seasons']
 
     # Get current event
-    event = game.event_selection(
-        season=seasons[time['season']],
-        time=time,
-        spring_events=session['spring_events'],
-        summer_events=session['summer_events'],
-        fall_events=session['fall_events'],
-        winter_events=session['winter_events']
-    )
+    event = session.get('current_event')
+    if not event:
+        event = game.event_selection(
+            season=seasons[time['season']],
+            time=time,
+            spring_events=session['spring_events'],
+            summer_events=session['summer_events'],
+            fall_events=session['fall_events'],
+            winter_events=session['winter_events']
+        )
 
     # Apply choice
     player = game.select_choice(seasons, time, player, event, choice_index)

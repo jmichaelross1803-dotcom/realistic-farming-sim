@@ -68,8 +68,6 @@ def event_selection(season, time, spring_events, summer_events, fall_events, win
         elif season == "Winter":
             event = random.choice(winter_events)                   
     else:
-        #if wages<wage floor and labor_force > critical mass and time['year'] == 3 and season[time['season']] = "Spring" and time['month'] == 2
-            #event == strike event
         if season == "Spring":
             event = random.choice(spring_events)
         elif season == "Summer":
@@ -96,18 +94,18 @@ def init_events():
     },
     {
         "season": "Summer",
-        "name": "deer eat your crops",
+        "name": "Deer eat your crops",
         "description": "Deer eat your crops. You suffer a loss of income",
         "choices": [
             {"text": "put in fences", "effect": {"Social": 0, "Environmental": -5, "Personal": 0, "Money": -400}},
             {"text": "shoot deer", "effect": {"Social": 0, "Environmental": 5, "Personal": 0, "Money": 200}},
             {"text": "do nothing", "effect": {"Social": 0, "Environmental": -5, "Personal": 0, "Money": -100}}
         ],
-        "facts": "deer eat crops"
+        "facts": "Deer can eat crops, and as a farmer you have to deal with them. "
     },
     {
         "season": "Summer",
-        "name": "market fad",
+        "name": "Market Fad",
         "description": "The Black Eyed Peas come out with a surprise new single named after your crop. Sales skyrocket!",
         "choices": [
             {"text": "Celebrate with \"I got a feeling\"", "effect": {"Social": 20, "Environmental": 0, "Personal": 20, "Money": 500}}
@@ -383,13 +381,13 @@ def main():
     fall_events = []
     winter_events = []
     for event in events:
-        if event["season"] == "Spring" or event["season"] == "all":
+        if event["season"] == "Spring" or event["season"] == "All":
             spring_events.append(event)
-        if event["season"] == "Summer" or event["season"] == "all":
+        if event["season"] == "Summer" or event["season"] == "All":
             summer_events.append(event)
-        if event["season"] == "Fall" or event["season"] == "all":
+        if event["season"] == "Fall" or event["season"] == "All":
             fall_events.append(event)
-        if event["season"] == "Winter" or event["season"] == "all":
+        if event["season"] == "Winter" or event["season"] == "All":
             winter_events.append(event)
     #Beginning Game Start Menu
     while True:
