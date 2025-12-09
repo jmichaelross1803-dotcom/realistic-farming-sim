@@ -85,14 +85,14 @@ def init_events():
     return [
     {
         "season": "Summer",
-        "name": "random locust event",
-        "description": "Locusts swarm and eat your crops. Cannot sell them so lose a source of income",
+        "name": "Random Locust Event",
+        "description": "Locusts swarm and eat your crops. You cannot sell them so you lose a source of income",
         "choices": [
-            {"text": "release natural predators(ducks)", "effect": {"Social": 0, "Environmental": 0, "Personal": 0, "Money": 150}},
+            {"text": "release natural predators(ducks)", "effect": {"Social": 0, "Environmental": 0, "Personal": 0, "Money": 100}},
             {"text": "use harmful pesticides", "effect": {"Social": 0, "Environmental": -10, "Personal": 0, "Money": 100}},
             {"text": "sacrifice a portion of the fields for containment", "effect": {"Social": 0, "Environmental": 0, "Personal": -5, "Money": -100}}
         ],
-        "facts": "Locusts rapidly destroy crops"
+        "facts": "Locusts rapidly destroy crops. "
     },
     {
         "season": "Summer",
@@ -358,23 +358,17 @@ def select_choice(seasons, time, player, event, player_choice):
                 player['Personal'] += event['choices'][player_choice-1]['effect']['Personal']
                 player['Environmental'] += event['choices'][player_choice-1]['effect']['Environmental']
                 player['Money'] += event['choices'][player_choice-1]['effect']['Money']
-                print(f"You planted {player['Crop']}!") #TODO print choice['outcome']
+                print(f"You planted {player['Crop']}!") 
             else:
                 player['Social'] += event['choices'][player_choice-1]['effect']['Social']
                 player['Personal'] += event['choices'][player_choice-1]['effect']['Personal']
                 player['Environmental'] += event['choices'][player_choice-1]['effect']['Environmental']
                 player['Money'] += event['choices'][player_choice-1]['effect']['Money']
-                # utils.clear_screen()
-                # print(event['facts'])
-                # input("Press enter to continue. ") # only for terminal
         else:
             player['Social'] += event['choices'][player_choice-1]['effect']['Social']
             player['Personal'] += event['choices'][player_choice-1]['effect']['Personal']
             player['Environmental'] += event['choices'][player_choice-1]['effect']['Environmental']
             player['Money'] += event['choices'][player_choice-1]['effect']['Money']
-            # utils.clear_screen()
-            # print(event['facts'])
-            # input("Press enter to continue. ") #only for terminal
     return player
 
 
