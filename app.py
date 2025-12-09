@@ -128,6 +128,9 @@ def set_wage():
     if request.method == 'POST':
         wage = int(request.form.get('wage'))
         # Handle wage logic
+        player = session['player']
+        player['Monthly Labor Costs'] = wage*20
+        session['player'] = player
         return redirect(url_for('game_view'))
 
     return render_template('wage.html', minimum_wage=10)

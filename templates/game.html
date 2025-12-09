@@ -30,6 +30,13 @@
             </p>
             </div>
             {% endif %}
+            {% if player.get('Monthly Labor Costs', 0) > 0 %}
+            <div class="labor-notice">
+            <p>
+                Monthly labor costs: ${{ player['Monthly Labor Costs'] }}
+            </p>
+            </div>
+            {% endif %}
         </div>
     </div>
 
