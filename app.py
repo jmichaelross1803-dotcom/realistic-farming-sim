@@ -260,7 +260,11 @@ def set_wage():
                          monthly_labor_cost=monthly_labor_cost,
                          season=current_season)
 
-
+@app.route('/quit')
+def quit_game():
+    """Clear session and return to home page"""
+    session.clear()
+    return redirect(url_for('index'))
 
 @app.route('/game-over')
 def game_over():

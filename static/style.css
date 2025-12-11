@@ -149,6 +149,33 @@ footer {
   color: var(--primary-color);
 }
 
+.quit-button-container {
+  text-align: center;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.quit-button {
+  background-color: transparent;
+  color: #999;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 0.9rem;
+  display: inline-block;
+  transition: all 0.3s ease;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}
+
+.quit-button:hover {
+  background-color: #f0f0f0;
+  color: #666;
+  border-color: #999;
+}
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
