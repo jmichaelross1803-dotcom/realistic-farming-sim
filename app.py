@@ -135,15 +135,103 @@ def make_choice():
 
 @app.route('/wage', methods=['GET', 'POST'])
 def set_wage():
+
+    if 'player' not in session:
+        return redirect(url_for('index'))
+    
     if request.method == 'POST':
-        wage = int(request.form.get('wage'))
+        wage = request.form.get('wage')
+        if not wage:
+            return redirect(url_for('game_view'))
+        
+        try:
+            wage = int(wage)
+        except ValueError:
+            return redirect(url_for('game_view'))
+        
+        if wage <= 0:
+            return redirect(url_for('game_view'))
+        
+
         # Handle wage logic
         player = session['player']
-        player['Monthly Labor Costs'] = wage*20
+        time = session['time']
+        seasons = session['seasons']
+        event = session.get('current_event')
+        choice_index = session.get('pending_crop_choice')
+
+        if not event or not choice_index:
+            return redirect(url_for('game_view'))
+        
+        labor_cost_multiplier = event['choices'][choice_index-1].get('labor_cost_multiplier', 1.0)
+        labor_force = session.get('labor_force', 20)
+        minimum_wage = session.get('minimum_acceptable_wage', 10)
+        anger_counter = session.get('anger_counter', 0)
+
+        if seasons[time['season']] != 'Winter':
+            player['Monthly Labor Costs'] = wage * labor_force * labor_cost_multiplier
+        else:
+            player['Monthly Labor Costs'] = 0
+
+        worker_message = None
+        if wage < minimum_wage:
+            anger_counter += 1
+            session['anger_counter'] = anger_counter
+
+            if anger_counter < 3:
+                player['Social'] -= 25
+                worker_message = "Your workers do not like their wages."
+            if anger_counter == 3:
+                session['minimum_acceptable_wage'] = 15
+                worker_message = "Your workers have unionized. Wages cannot go below $15."
+            if anger_counter >= 4:
+                player['Social'] = 0
+                worker_message = "Your workers have seized control of the farm."
+
+        player = game.select_choice(seasons, time, player, event, choice_index)
+        
+        if game.check_loss(player):
+            session['player'] = player
+            session.pop('pending_crop_choice', None)
+            return redirect(url_for('game_over'))
+
+        time = game.pass_time(time)
+
+        if time['month'] == 1:
+            player['Money'] += player.get('Harvest Income', 0)
+            player['Harvest Income'] = 0
+            player['Crop'] = "None"
+
+        if 'Monthly Labor Costs' in player:
+            player['Money'] -= player['Monthly Labor Costs']
+
         session['player'] = player
+        session['time'] = time
+        session.pop('pending_crop_choice', None)
+
+        if worker_message:
+            session['worker_message'] = worker_message
+
         return redirect(url_for('game_view'))
 
-    return render_template('wage.html', minimum_wage=10)
+    if 'pending_crop_choice' not in session:
+        return redirect(url_for('game_view'))
+
+    event = session.get('current_event')
+    choice_index = session.get('pending_crop_choice')
+
+    if not event or not choice_index:
+        return redirect(url_for('game_view'))
+
+    selected_choice = event['choices'][choice_index - 1]
+    minimum_wage = session.get('minimum_acceptable_wage', 10)
+    labor_cost_multiplier = selected_choice.get('labor_cost_multiplier', 1.0)
+
+    return render_template('wage.html',
+                         minimum_wage=minimum_wage,
+                         selected_crop=selected_choice['text'],
+                         labor_cost_multiplier=labor_cost_multiplier)
+
 
 
 @app.route('/game-over')
