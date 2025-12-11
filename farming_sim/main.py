@@ -43,6 +43,7 @@ def event_selection(season, time, spring_events, summer_events, fall_events, win
         if season == "Spring":
             event = {"name": "Choose which Spring crops to plant! ",
                     "description": "Its spring!!",
+                    "prompt_for_wage": True,
                     "choices": [
                         {"text": "Monocrop Radishes", "Harvest Income": 2000, "labor_cost_multiplier": 1.0, "effect": {"Social": 0, "Environmental": -10, "Personal": 0, "Money": -150}},
                         {"text": "Tomato and Thyme Companion Planting", "Harvest Income": 2000, "labor_cost_multiplier": 1.5, "effect": {"Social": 0, "Environmental": 10, "Personal": 0, "Money": -150}},
@@ -52,6 +53,7 @@ def event_selection(season, time, spring_events, summer_events, fall_events, win
         elif season == "Summer":
             event = {"name": "Choose which Summer crops to plant! ",
                     "description": "Summer time is now... ",
+                    "prompt_for_wage": True,
                     "choices": [
                         {"text": "Monocrop Tomatoes", "Harvest Income": 2000, "labor_cost_multiplier": 1.0, "effect": {"Social": 0, "Environmental": -10, "Personal": 0, "Money": -150}},
                         {"text": "Three Sisters (corn, squash, beans)", "Harvest Income": 1250, "labor_cost_multiplier": 1.5, "effect": {"Social": 0, "Environmental": 25, "Personal": 0, "Money": -90}},
@@ -60,6 +62,7 @@ def event_selection(season, time, spring_events, summer_events, fall_events, win
         elif season == "Fall":
             event = {"name": "Choose which Fall crops to plant! ",
                     "description": "Fall has fallen! ",
+                    "prompt_for_wage": True,
                     "choices": [
                         {"text": "Monocrop Corn", "Harvest Income": 2000, "labor_cost_multiplier": 1.0, "effect": {"Social": 0, "Environmental": -10, "Personal": 0, "Money": -150}},
                         {"text": "Tomato and Wheat Intercropping", "Harvest Income": 1750, "labor_cost_multiplier": 1.5, "effect": {"Social": 0, "Environmental": 15, "Personal": 0, "Money": -175}},

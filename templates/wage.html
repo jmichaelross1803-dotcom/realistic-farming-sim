@@ -7,6 +7,11 @@
         <p class="minimum_wage">
             Minimum acceptable wage: <strong>${{ minimum_wage }}</strong>
         </p>
+        {% if monthly_labor_cost and monthly_labor_cost > 0 %}
+        <p class="monthly_labor_cost">
+            Current monthly labor cost: <strong>${{ monthly_labor_cost }}</strong>
+        </p>
+        {% endif %}
         {% if labor_cost_multiplier != 1.0 %}
         <p class="labor_multuiplier">
             Labor cost multiplier: <strong>{{ labor_cost_multiplier }}</strong>

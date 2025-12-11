@@ -231,10 +231,15 @@ def set_wage():
     minimum_wage = session.get('minimum_acceptable_wage', 10)
     labor_cost_multiplier = selected_choice.get('labor_cost_multiplier', 1.0)
 
+    # Get current player's monthly labor costs (if any) to display
+    player = session.get('player', {})
+    monthly_labor_cost = player.get('Monthly Labor Costs', 0)
+
     return render_template('wage.html',
                          minimum_wage=minimum_wage,
                          selected_crop=selected_choice['text'],
-                         labor_cost_multiplier=labor_cost_multiplier)
+                         labor_cost_multiplier=labor_cost_multiplier,
+                         monthly_labor_cost=monthly_labor_cost)
 
 
 
