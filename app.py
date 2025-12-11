@@ -100,6 +100,12 @@ def make_choice():
             winter_events=session['winter_events']
         )
 
+    if time['month'] == 1 and seasons[time['season']] != 'Winter':
+        if event.get('prompt_for_wage', False):
+            session['pending_crop_choice'] = choice_index
+            session['current_event'] = event
+            return redirect(url_for('set_wage'))
+
     # Apply choice
     player = game.select_choice(seasons, time, player, event, choice_index)
 
