@@ -33,6 +33,10 @@ def start_game():
     session['fall_events'] = fall_events
     session['winter_events'] = winter_events
 
+    session['anger_counter'] = 0
+    session['minimum_acceptable_wage'] = 10
+    session['labor_force'] = 20
+
     return redirect(url_for('game_view'))
 
 @app.route('/game')
