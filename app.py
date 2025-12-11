@@ -131,6 +131,11 @@ def make_choice():
     if 'Monthly Labor Costs' in player:
         player['Money'] -= player['Monthly Labor Costs']
 
+    # Check for loss after labor costs
+    if game.check_loss(player):
+        session['player'] = player
+        return redirect(url_for('game_over'))
+
     # Save updated state
     session['player'] = player
     session['time'] = time
@@ -208,6 +213,12 @@ def set_wage():
 
         if 'Monthly Labor Costs' in player:
             player['Money'] -= player['Monthly Labor Costs']
+
+        # Check for loss after labor costs
+        if game.check_loss(player):
+            session['player'] = player
+            session.pop('pending_crop_choice', None)
+            return redirect(url_for('game_over'))
 
         session['player'] = player
         session['time'] = time
