@@ -65,6 +65,7 @@ def game_view():
     worker_message = session.pop('worker_message', None)
 
     harvest_income = player.get('Harvest Income', 0)
+    current_season = seasons[time['season']]
     if harvest_income > 0:
         return render_template('game.html',
                          player=player,
@@ -72,14 +73,16 @@ def game_view():
                          seasons=seasons,
                          event=event,
                          harvest_income=harvest_income,
-                         worker_message=worker_message)
+                         worker_message=worker_message,
+                         season=current_season)
     else:
         return render_template('game.html',
                          player=player,
                          time=time,
                          seasons=seasons,
                          event=event,
-                         worker_message=worker_message)
+                         worker_message=worker_message,
+                         season=current_season)
 
 @app.route('/choice', methods=['POST'])
 def make_choice():
@@ -245,12 +248,17 @@ def set_wage():
     # Get current player's monthly labor costs (if any) to display
     player = session.get('player', {})
     monthly_labor_cost = player.get('Monthly Labor Costs', 0)
+    
+    time = session.get('time', {})
+    seasons = session.get('seasons', [])
+    current_season = seasons[time['season']] if time.get('season') is not None else 'Summer'
 
     return render_template('wage.html',
                          minimum_wage=minimum_wage,
                          selected_crop=selected_choice['text'],
                          labor_cost_multiplier=labor_cost_multiplier,
-                         monthly_labor_cost=monthly_labor_cost)
+                         monthly_labor_cost=monthly_labor_cost,
+                         season=current_season)
 
 
 
@@ -258,7 +266,10 @@ def set_wage():
 def game_over():
     """Display game over screen"""
     player = session.get('player', {})
-    return render_template('game_over.html', player=player)
+    time = session.get('time', {})
+    seasons = session.get('seasons', [])
+    current_season = seasons[time['season']] if time.get('season') is not None else 'Summer'
+    return render_template('game_over.html', player=player, season=current_season)
 
 if __name__ == '__main__':
     app.run(debug=True, port=5000)

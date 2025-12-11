@@ -19,8 +19,6 @@ Nice to Have:
 
 ## Installation
 
-[Instructions for how to install your project. For now, this might be simple like:]
-
 1. Clone this repository:
    ```bash
    git clone https://github.com/fu-cs-121/final-project-jmichaelross1803-dotcom.git
@@ -30,6 +28,7 @@ Nice to Have:
 3. Create and activate a virtual environment
     python -m venv .venv
     source .venv/bin/activate
+4. Ensure flask is installed
 
 ## Usage
 
@@ -40,5 +39,6 @@ Nice to Have:
 ## Credits
 
 - Michael Ross
-- Deepseek used for small coding fixes
+- Professor Johnson for help along the way
+- Deepseek and Copilot used for small coding fixes
 - My agroecology project group (for help with research for specific events): Michael Adolf, Perry Eichmann, Michael Thomas, Fran Moya

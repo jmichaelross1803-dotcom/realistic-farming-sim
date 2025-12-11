@@ -9,7 +9,7 @@
             href="{{ url_for('static', filename='style.css') }}"
         />
     </head>
-    <body>
+    <body{% if season %} class="season-{{ season.lower() }}"{% endif %}>
         <header>
             <h1>Farming Simulator</h1>
         </header>

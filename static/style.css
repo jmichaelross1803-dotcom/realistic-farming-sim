@@ -11,6 +11,42 @@
   --negative-color: #c73e1d;
 }
 
+/* Spring Colors - Green and Sky Blue */
+body.season-spring {
+  --primary-color: #2d7a4a;
+  --secondary-color: #3fa364;
+  --accent-color: #87ceeb;
+  --bg-color: #e8f4f0;
+  --card-bg: #f0f8f5;
+}
+
+/* Summer Colors - Warm Yellows and Oranges */
+body.season-summer {
+  --primary-color: #d97706;
+  --secondary-color: #f59e0b;
+  --accent-color: #fbbf24;
+  --bg-color: #fff7ed;
+  --card-bg: #fffbf0;
+}
+
+/* Fall Colors - Autumnal */
+body.season-fall {
+  --primary-color: #92400e;
+  --secondary-color: #b45309;
+  --accent-color: #d97706;
+  --bg-color: #fef3c7;
+  --card-bg: #fef9e7;
+}
+
+/* Winter Colors - Cool Blues and Whites */
+body.season-winter {
+  --primary-color: #0c4a6e;
+  --secondary-color: #0369a1;
+  --accent-color: #06b6d4;
+  --bg-color: #ecf0f1;
+  --card-bg: #f8fafc;
+}
+
 /* Reset and base styles */
 * {
   margin: 0;
