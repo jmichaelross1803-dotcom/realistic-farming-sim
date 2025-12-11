@@ -1,8 +1,37 @@
 {% extends "base.html" %} {% block content %}
-<form method="POST">
-    <label>What hourly wage will you pay your workers</label>
-    <p>Minimum wage: ${{ minimum_wage }}</p>
-    <input type="number" name="wage" min="1" required />
-    <button type="submit">Set Wage</button>
-</form>
+<section class="wage_selection">
+    <h2>Set Worker Wages</h2>
+
+    <div class="wage-info">
+        <p class="crop_info">You selected: <strong>{{ selected_crop }}</strong></p>
+        <p class="minimum_wage">
+            Minimum acceptable wage: <strong>${{ minimum_wage }}</strong>
+        </p>
+        {% if labor_cost_multiplier != 1.0 %}
+        <p class="labor_multuiplier">
+            Labor cost multiplier: <strong>{{ labor_cost_multiplier }}</strong>
+        </p>
+        {% endif %}
+    </div>
+
+    <form method="POST" class="wage-form">
+        <label for="wage">What hourly wage will you pay each worker?</label>
+        <div class="wage-input-group">
+            <span class="currency">$</span>
+        <input
+            type="number"
+            id="wage"
+            name="wage"
+            min="1"
+            step="1"
+            value="{{ minimum_wage }}"
+            required
+        />
+        </div>
+        <p class="wage-hint">
+            Workers need to be paid at least the minimum wage to meet their basic needs. 
+        </p>
+        <button type="submit" class="submit-wage-button">Set Wage</button>
+    </form>
+</section>
 {% endblock %}

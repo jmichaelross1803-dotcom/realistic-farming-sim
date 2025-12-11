@@ -1,5 +1,10 @@
 {% extends "base.html" %} {% block content %}
 <section class="game-view">
+    {% if worker_message %}
+    <div class="worker-message">
+        <p>{{ worker_message }}</p>
+    </div>
+    {% endif %}
     <div class="stats-bar">
         <div class="time_display">
             <h3>

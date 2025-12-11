@@ -62,6 +62,8 @@ def game_view():
     if event:
         session['current_event'] = event
 
+    worker_message = session.pop('worker_message', None)
+
     harvest_income = player.get('Harvest Income', 0)
     if harvest_income > 0:
         return render_template('game.html',
@@ -69,13 +71,15 @@ def game_view():
                          time=time,
                          seasons=seasons,
                          event=event,
-                         harvest_income=harvest_income)
+                         harvest_income=harvest_income,
+                         worker_message=worker_message)
     else:
         return render_template('game.html',
                          player=player,
                          time=time,
                          seasons=seasons,
-                         event=event)
+                         event=event,
+                         worker_message=worker_message)
 
 @app.route('/choice', methods=['POST'])
 def make_choice():
