@@ -117,7 +117,7 @@ def init_events():
     },
     {
         "season": "Summer",
-        "name": "local benefit (farmers market?)",
+        "name": "Farmers Market",
         "description": "The local community is putting on a farmers market and you have been invited to attend as a vendor. You will probably have to sell the produce yourself if you opt in.",
         "choices": [
             {"text": "Sell crops at farmers market", "effect": {"Social": 6, "Environmental": 0, "Personal": -8, "Money": 90}},
@@ -127,8 +127,8 @@ def init_events():
     },
     {
         "season": "Fall",
-        "name": "flash flood",
-        "description": "A flash flood causes your crops to be washed away. There goes your season",
+        "name": "Flash Flood",
+        "description": "A flash flood causes your crops to be washed away. There goes your season.",
         "choices": [
             {"text": "Apply for Emergency Aid", "effect": {"Social": 0, "Environmental": 0, "Personal": -30, "Money": -45}},
             {"text": "Install flood protection ($$$)", "effect": {"Social": 0, "Environmental": 0, "Personal": -15, "Money": -900}},
@@ -138,10 +138,11 @@ def init_events():
     },
     {
         "season": "Fall",
-        "name": "hurricane",
-        "description": "hurricane causes damage to feilds crops and damage to house/equipment shed",
+        "name": "Hurricane",
+        "description": "Hurricane causes damage to your crops, house, and equipment shed.",
         "choices": [
-            {"text": "Apply for Emergency Aid", "effect": {"Social": 0, "Environmental": 0, "Personal": -15, "Money": -900}}
+            {"text": "Apply for Emergency Aid", "effect": {"Social": 0, "Environmental": 0, "Personal": -15, "Money": -45}},
+            {"text": "Deal with it", "effect": {"Social": 0, "Environmental": 3, "Personal": 0, "Money": -900}}
         ],
         "facts": "Water/wind damage took out crops so loss of income"
     },
@@ -167,8 +168,8 @@ def init_events():
     },
     {
         "season": "All",
-        "name": "hail",
-        "description": "A surprise hailstorm blows over the farm. After the storm you find that 20% of your crops have been destroyed.",
+        "name": "Hail",
+        "description": "A surprise hailstorm blows over the farm. After the storm you find that 20 percent of your crops have been destroyed.",
         "choices": [
             {"text": "Contact Insurance", "effect": {"Social": 0, "Environmental": 0, "Personal": -8, "Money": -180}},
             {"text": "Replant", "effect": {"Social": 0, "Environmental": 0, "Personal": -30, "Money": -360}},
@@ -178,8 +179,8 @@ def init_events():
     },
     {
         "season": "Winter",
-        "name": "home heating malfunctions",
-        "description": "Heat is not working your house is cold and your family is suffering",
+        "name": "Home Heating Malfunctions",
+        "description": "Your heat has stopped working. Your house is cold and your family is suffering.",
         "choices": [
             {"text": "Pay to fix heat ($2,000)", "effect": {"Social": 6, "Environmental": 0, "Personal": 6, "Money": -3000}},
             {"text": "Delay fixing", "effect": {"Social": -15, "Environmental": 0, "Personal": -30, "Money": 0}}
@@ -188,7 +189,7 @@ def init_events():
     },
     {
         "season": "Winter",
-        "name": "hoop house breaks",
+        "name": "Hoop House Breaks",
         "description": "Strong winds broke the frame of one of your hoop houses.",
         "choices": [
             {"text": "Pay to fix the hoop house", "effect": {"Social": 0, "Environmental": 0, "Personal": 0, "Money": -180}},
@@ -230,8 +231,8 @@ def init_events():
     },
     {
         "season": "Spring",
-        "name": "late freeze",
-        "description": "Frost destroys newly planted crops you have to start all over again delaying harvest",
+        "name": "Late Freeze",
+        "description": "Frost destroys newly planted crops. You have to start all over again, delaying harvest.",
         "choices": [
             {"text": "Insulate your crops with mulch", "effect": {"Social": 0, "Environmental": -16, "Personal": -23, "Money": -900}},
             {"text": "Do nothing", "effect": {"Social": 0, "Environmental": 0, "Personal": 0, "Money": -1260}}
@@ -260,7 +261,7 @@ def init_events():
     {
         "season": "All",
         "name": "Field cultivator breaks down",
-        "description": "Your field cultivator breaks down and you are forced to pay to fix it.",
+        "description": "Your field cultivator breaks down and you have to fix it.",
         "choices": [
             {"text": "Continue", "effect": {"Social": 0, "Environmental": 0, "Personal": 0, "Money": -1800}}
         ],
@@ -277,7 +278,7 @@ def init_events():
     },
     {
         "season": "All",
-        "name": "tariffs",
+        "name": "Tariffs",
         "description": "The current presidential administration has imposed strict tariffs. In response major corn importers have imposed retaliatory tarrifs considerably reducing export demand. Corn prices are in free-fall.",
         "choices": [
             {"text": "Pray the tariffs are rescinded", "effect": {"Social": 0, "Environmental": 0, "Personal": 0, "Money": -900}},
@@ -287,8 +288,8 @@ def init_events():
     },
     {
         "season": "All",
-        "name": "drought",
-        "description": "Water scarcity casues crops to suffer",
+        "name": "Drought",
+        "description": "Water scarcity casues crops to suffer.",
         "choices": [
             {"text": "use external water supply ($$$)", "effect": {"Social": 0, "Environmental": -60, "Personal": -8, "Money": -900}},
             {"text": "prioritize certain crops", "effect": {"Social": 0, "Environmental": 6, "Personal": 0, "Money": -1800}},
@@ -298,7 +299,7 @@ def init_events():
     },
     {
         "season": "All",
-        "name": "worker injury",
+        "name": "Worker Injury",
         "description": "One of your field workers suffers a broken finger but he does not qualify for health insurance. Will you pay for his care?",
         "choices": [
             {"text": "pay for his care", "effect": {"Social": 4, "Environmental": 0, "Personal": 2, "Money": -540}},
@@ -308,7 +309,7 @@ def init_events():
     },
     {
         "season": "All",
-        "name": "random cancer event",
+        "name": "Random Cancer Event",
         "description": "You get indicators suggesting you have prostate cancer.",
         "choices": [
             {"text": "get scans", "effect": {"Social": 0, "Environmental": 0, "Personal": 3, "Money": -90}},
