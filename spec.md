@@ -18,13 +18,13 @@ Make a realistic text-based farming simulator
   - Lists/dictionaries to store events and stats
   - (Optional) `random` module for random event selection
 - Libraries/Tools
-  - Pygame
+  - Flask
 
 
 ### Success Criteria
 
-- [ ] Feature 1 works correctly
-- [ ] Feature 2 works correctly
-- [ ] Feature 3 works correctly
-- [ ] Code is clean and well-organized
-- [ ] README is complete and professional
+- [X] Feature 1 works correctly
+- [X] Feature 2 works correctly
+- [X] Feature 3 works correctly
+- [X] Code is clean and well-organized
+- [X] README is complete and professional
