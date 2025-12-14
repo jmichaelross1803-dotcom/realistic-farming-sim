@@ -1,10 +1,10 @@
-# [Farming Simulator]
+# Farming Simulator
 
 I am creating a farming simulator that aims to take into account the realistic personal, environmental, social, and economic obstacles to being a successful farmer. 
 
 ## Project Overview
 
-This text-based game will start you off with a modest farm, and as you progress through the months of each season you will be confronted with random and scripted events that require you to act as a farmer. Each choice will have consequences, sometimes positive, sometimes negative, and most of the time mixed, complex, and messy. Players will leave the fame with a better understanding of the realities of farming and its effects on personal, environmental, social, and economic wellbeing. 
+This text-based game will start you off with a modest farm, and as you progress through the months of each season you will be confronted with random and scripted events that require you to act as a farmer. Each choice will have consequences, sometimes positive, sometimes negative, and most of the time mixed, complex, and messy. Players will leave the game with a better understanding of the realities of farming and its effects on personal, environmental, social, and economic wellbeing. 
 
 ## Features
 
@@ -32,8 +32,8 @@ Nice to Have:
 
 ## Usage
 
-1. Run `python farming_sim/main.py`
-2. The game begins, hit enter to start!
+1. Run `python app.py`
+2. The game begins, hit Start Game to start!
 
 
 ## Credits
